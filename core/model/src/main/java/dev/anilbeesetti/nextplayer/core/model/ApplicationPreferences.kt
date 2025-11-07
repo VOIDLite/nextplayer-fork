@@ -2,6 +2,11 @@ package dev.anilbeesetti.nextplayer.core.model
 
 import kotlinx.serialization.Serializable
 
+enum class StorageMode {
+    AUTOMATIC,
+    MANUAL,
+}
+
 @Serializable
 data class ApplicationPreferences(
     val sortBy: Sort.By = Sort.By.TITLE,
@@ -23,4 +28,6 @@ data class ApplicationPreferences(
     val showSizeField: Boolean = false,
     val showThumbnailField: Boolean = true,
     val showPlayedProgress: Boolean = true,
+    val storageMode: StorageMode = StorageMode.AUTOMATIC,
+    val manualStorageDirectory: String = "",
 )

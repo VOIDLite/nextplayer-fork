@@ -1,0 +1,8 @@
+// This file is used to configure the Flutter module.
+// It's a placeholder for now, but it can be used to
+// configure the Flutter SDK path and other settings.
+apply plugin: 'com.android.library'
+
+android {
+    // ...
+}

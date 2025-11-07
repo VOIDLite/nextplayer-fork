@@ -7,6 +7,7 @@ import dev.anilbeesetti.nextplayer.core.data.repository.MediaRepository
 import dev.anilbeesetti.nextplayer.core.data.repository.PreferencesRepository
 import dev.anilbeesetti.nextplayer.core.model.ApplicationPreferences
 import dev.anilbeesetti.nextplayer.core.model.Folder
+import dev.anilbeesetti.nextplayer.core.model.StorageMode
 import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.map
@@ -37,13 +38,29 @@ class MediaLibraryPreferencesViewModel @Inject constructor(
     fun updateExcludeList(path: String) {
         viewModelScope.launch {
             preferencesRepository.updateApplicationPreferences {
-                it.copy(
-                    excludeFolders = if (path in it.excludeFolders) {
-                        it.excludeFolders - path
-                    } else {
-                        it.excludeFolders + path
-                    },
-                )
+                val currentExcludes = it.excludeFolders.toMutableList()
+                if (path in currentExcludes) {
+                    currentExcludes.remove(path)
+                } else {
+                    currentExcludes.add(path)
+                }
+                it.copy(excludeFolders = currentExcludes)
+            }
+        }
+    }
+
+    fun setStorageMode(storageMode: StorageMode) {
+        viewModelScope.launch {
+            preferencesRepository.updateApplicationPreferences {
+                it.copy(storageMode = storageMode)
+            }
+        }
+    }
+
+    fun setManualStorageDirectory(path: String) {
+        viewModelScope.launch {
+            preferencesRepository.updateApplicationPreferences {
+                it.copy(manualStorageDirectory = path)
             }
         }
     }

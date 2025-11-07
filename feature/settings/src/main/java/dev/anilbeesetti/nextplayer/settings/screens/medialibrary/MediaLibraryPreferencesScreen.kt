@@ -1,5 +1,7 @@
 package dev.anilbeesetti.nextplayer.settings.screens.medialibrary
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -22,8 +24,10 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.anilbeesetti.nextplayer.core.model.StorageMode
 import dev.anilbeesetti.nextplayer.core.ui.R
 import dev.anilbeesetti.nextplayer.core.ui.components.ClickablePreferenceItem
+import dev.anilbeesetti.nextplayer.core.ui.components.ListPreferenceItem
 import dev.anilbeesetti.nextplayer.core.ui.components.NextTopAppBar
 import dev.anilbeesetti.nextplayer.core.ui.components.PreferenceSwitch
 import dev.anilbeesetti.nextplayer.core.ui.designsystem.NextIcons
@@ -39,6 +43,15 @@ fun MediaLibraryPreferencesScreen(
     val preferences by viewModel.preferences.collectAsStateWithLifecycle()
 
     val scrollBehaviour = TopAppBarDefaults.pinnedScrollBehavior()
+
+    val directoryPicker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocumentTree(),
+        onResult = { uri ->
+            uri?.let {
+                viewModel.setManualStorageDirectory(it.toString())
+            }
+        }
+    )
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehaviour.nestedScrollConnection),
@@ -67,6 +80,21 @@ fun MediaLibraryPreferencesScreen(
                 .verticalScroll(state = rememberScrollState())
                 .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),
         ) {
+            PreferenceSubtitle(text = stringResource(id = R.string.storage))
+            StorageModeSetting(
+                selectedValue = preferences.storageMode,
+                onValueChange = viewModel::setStorageMode,
+            )
+            ClickablePreferenceItem(
+                title = stringResource(id = R.string.manual_storage_directory),
+                description = preferences.manualStorageDirectory,
+                icon = NextIcons.Folder,
+                enabled = preferences.storageMode == StorageMode.MANUAL,
+                onClick = {
+                    directoryPicker.launch(null)
+                },
+            )
+
             PreferenceSubtitle(text = stringResource(id = R.string.appearance_name))
             MarkLastPlayedMediaSetting(
                 isChecked = preferences.markLastPlayedMedia,
@@ -83,6 +111,21 @@ fun MediaLibraryPreferencesScreen(
             )
         }
     }
+}
+
+@Composable
+fun StorageModeSetting(
+    selectedValue: StorageMode,
+    onValueChange: (StorageMode) -> Unit,
+) {
+    ListPreferenceItem(
+        title = stringResource(id = R.string.storage_mode),
+        selectedValue = selectedValue,
+        values = StorageMode.values().toList(),
+        entries = StorageMode.values().map { it.name },
+        onValueChange = onValueChange,
+        icon = NextIcons.Storage,
+    )
 }
 
 @Composable

@@ -44,3 +44,5 @@ include(":core:ui")
 include(":feature:player")
 include(":feature:settings")
 include(":feature:videopicker")
+
+apply(from = "app/flutter.gradle")

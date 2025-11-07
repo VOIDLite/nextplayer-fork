@@ -6,6 +6,8 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+apply(from = "flutter.gradle")
+
 android {
     namespace = "dev.anilbeesetti.nextplayer"
 
