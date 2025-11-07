@@ -90,6 +90,9 @@
     <string name="yes">Yes</string>
     <string name="no">No</string>
     <string name="scan">Scan</string>
+    <string name="storage">Storage</string>
+    <string name="storage_mode">Storage mode</string>
+    <string name="manual_storage_directory">Manual storage directory</string>
     <string name="media_library">Media library</string>
     <string name="force_rescan_storage">Force rescan storage</string>
     <string name="force_rescan_storage_desc">Caution: Initiating a full storage rescan may cause increased resource usage on your device</string>

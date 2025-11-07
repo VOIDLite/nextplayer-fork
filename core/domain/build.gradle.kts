@@ -31,6 +31,7 @@ dependencies {
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.kotlinx.coroutines.android)
+    implementation("commons-io:commons-io:2.11.0")
 
     // Hilt
     implementation(libs.hilt.android)
